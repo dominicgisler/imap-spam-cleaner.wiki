@@ -2,10 +2,10 @@
 
 The full configuration is placed inside a `config.yml`. It consists of the following parts:
 
-- Logging
-- Providers
-- Whitelists
-- Inboxes
+- [Logging](https://github.com/dominicgisler/imap-spam-cleaner/wiki/Configuration#logging)
+- [Providers](https://github.com/dominicgisler/imap-spam-cleaner/wiki/Configuration#providers)
+- [Whitelists](https://github.com/dominicgisler/imap-spam-cleaner/wiki/Configuration#whitelists)
+- [Inboxes](https://github.com/dominicgisler/imap-spam-cleaner/wiki/Configuration#inboxes)
 
 ```yaml
 logging:

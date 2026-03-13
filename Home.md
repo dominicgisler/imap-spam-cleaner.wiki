@@ -1,101 +1,19 @@
-# IMAP spam cleaner
+# IMAP Spam Cleaner
 
-![logo](https://raw.githubusercontent.com/dominicgisler/imap-spam-cleaner/master/assets/icon_128.png)
+IMAP Spam Cleaner is a tool that automatically cleans spam from IMAP inboxes.
 
-[![Latest release](https://img.shields.io/github/v/release/dominicgisler/imap-spam-cleaner?style=for-the-badge)](https://github.com/dominicgisler/imap-spam-cleaner/releases)
-[![License](https://img.shields.io/github/license/dominicgisler/imap-spam-cleaner?style=for-the-badge)](https://github.com/dominicgisler/imap-spam-cleaner/blob/master/LICENSE)
-[![Issues](https://img.shields.io/github/issues/dominicgisler/imap-spam-cleaner?style=for-the-badge)](https://github.com/dominicgisler/imap-spam-cleaner/issues)
-[![Contributors](https://img.shields.io/github/contributors/dominicgisler/imap-spam-cleaner?style=for-the-badge)](https://github.com/dominicgisler/imap-spam-cleaner/graphs/contributors)
+The application scans messages using a configured provider and moves spam messages to a spam folder based on their spam score.
 
-[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-grey?style=for-the-badge&logo=docker)](https://hub.docker.com/r/dominicgisler/imap-spam-cleaner)
-[![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-grey?style=for-the-badge&logo=ko-fi)](https://ko-fi.com/dominicgisler/tip)
+## Features
 
-A tool to clean up spam in your imap inbox.
+- Works with any IMAP mailbox
+- Spam detection via configurable providers
+- Runs as Docker container
+- Supports multiple inboxes
+- YAML configuration
 
-## How does it work
+## Quick Links
 
-This application loads mails from configured imap inboxes and checks their contents using the defined provider.
-Depending on a spam score, the message can be moved to the spam folder, keeping your inbox clean.
-
-## How to use
-
-### Using image from docker hub (recommended)
-
-- Create `config.yml` matching your inboxes (example below)
-- Create `docker-compose.yml` if using `docker compose` (example below)
-- Start the container with: `docker compose up -d`
-- Or with: `docker run -d --name imap-spam-cleaner -v ./config.yml:/app/config.yml dominicgisler/imap-spam-cleaner`
-
-### From source with local Go installation
-
-- Clone this repository
-- Install Go version 1.23.4+
-- Load dependencies (`go get ./...`)
-- Create `config.yml` matching your inboxes (example below)
-- Run the application (`go run .`)
-
-### From source with docker
-
-- Clone this repository
-- Install docker
-- Build the docker image: `docker build -f Dockerfile -t dominicgisler/imap-spam-cleaner .`
-- Create `config.yml` matching your inboxes (example below)
-- Create `docker-compose.yml` if using `docker compose` (example below)
-- Start the container with: `docker compose up -d`
-- Or with: `docker run -d --name imap-spam-cleaner -v ./config.yml:/app/config.yml dominicgisler/imap-spam-cleaner`
-
-### Sample docker-compose.yml
-
-```yaml
-services:
-  imap-spam-cleaner:
-    image: dominicgisler/imap-spam-cleaner:latest
-    container_name: imap-spam-cleaner
-    hostname: imap-spam-cleaner
-    restart: always
-    volumes:
-      - ./config.yml:/app/config.yml:ro
-```
-
-### Configuration
-
-Use this configuration as an example for your own setup. Save the file as `config.yml` on your disk (where the application will run) or mount the correct path into the docker container.
-
-```yaml
-logging:
-  level: debug                    # logging level (panic, fatal, error, warn, info, debug, trace)
-
-providers:                        # providers to be used for inboxes
-  prov1:                          # provider name
-    type: openai                  # provider type
-    config:                       # provider specific configuration
-      apikey: some-api-key        # openai apikey
-      model: gpt-4o-mini          # openai model to use
-      maxsize: 100000             # message size limit for prompt (bytes)
-  prov2:                          # provider name
-    type: ollama                  # provider type
-    config:                       # provider specific configuration
-      url: http://127.0.0.1:11434 # ollama url
-      model: gpt-oss:20b          # ollama model to use
-      maxsize: 100000             # message size limit for prompt (bytes)
-  prov3:                          # provider name
-    type: spamassassin            # provider type
-    config:                       # provider specific configuration
-      host: 127.0.0.1             # spamassassin host
-      port: 783                   # spamassassin port
-      maxsize: 300000             # message size limit
-
-inboxes:                          # inboxes to be checked
-  - schedule: "* * * * *"         # schedule in cron format (when to execute spam analysis)
-    host: mail.domain.tld         # imap host
-    port: 143                     # imap port
-    tls: false                    # imap tls
-    username: user@domain.tld     # imap user
-    password: mypass              # imap password
-    provider: prov1               # provider used for spam analysis
-    inbox: INBOX                  # inbox folder
-    spam: INBOX.Spam              # spam folder
-    minscore: 75                  # min score to detect spam (0-100)
-    minage: 0h                    # min age of message
-    maxage: 24h                   # max age of message
-```
+- [Getting started](https://github.com/dominicgisler/imap-spam-cleaner/wiki/Getting-started)
+- [Configuration](https://github.com/dominicgisler/imap-spam-cleaner/wiki/Configuration)
+- [Providers](https://github.com/dominicgisler/imap-spam-cleaner/wiki/Providers)

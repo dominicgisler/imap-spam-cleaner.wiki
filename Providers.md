@@ -1,29 +1,34 @@
-# OpenAI
+# AI
 
-Uses OpenAI to analyze the message, the following prompt is used:
+The following prompt is used by the AI providers if no custom prompt is specified.
 
 ```
-Analyze the following email for its spam potential
+Analyze the following email for its spam potential.
 Return a spam score between 0 and 100. Only answer with the number itself.
 
-From: <msg.From>
-To: <msg.To>
-Delivered-To: <msg.DeliveredTo>
-Cc: <msg.Cc>
-Bcc: <msg.Bcc>
-Subject: <msg.Subject>
+From: {{.From}}
+To: {{.To}}
+Delivered-To: {{.DeliveredTo}}
+Cc: {{.Cc}}
+Bcc: {{.Bcc}}
+Subject: {{.Subject}}
 
 Content:
-<msg.Content>
+{{.Content}}
 ```
+
+# OpenAI
+
+Uses OpenAI to analyze the message.
 
 Configuration options:
 
-| Field     | Type    | Required | Description                                  | Example                            |
-|-----------|---------|----------|----------------------------------------------|------------------------------------|
-| `apikey`  | string  | yes      | OpenAI API key                               | `some-api-key`                     |
-| `model`   | string  | yes      | OpenAI model used for classification         | `gpt-5-mini`                       |
-| `maxsize` | integer | yes      | Maximum email size sent to the model (bytes) | `100000`                           |
+| Field     | Type    | Required | Description                                      | Example        |
+|-----------|---------|----------|--------------------------------------------------|----------------|
+| `apikey`  | string  | yes      | OpenAI API key                                   | `some-api-key` |
+| `model`   | string  | yes      | OpenAI model used for classification             | `gpt-5-mini`   |
+| `maxsize` | integer | yes      | Maximum email size sent to the model (bytes)     | `100000`       |
+| `prompt`  | string  | no       | The prompt which is sent to the model (optional) | _see above_    |
 
 Example:
 
@@ -39,30 +44,16 @@ providers:
 
 # Ollama
 
-Uses a local LLM to analyze the message, the following prompt is used:
-
-```
-Analyze the following email for its spam potential
-Return a spam score between 0 and 100. Only answer with the number itself.
-
-From: <msg.From>
-To: <msg.To>
-Delivered-To: <msg.DeliveredTo>
-Cc: <msg.Cc>
-Bcc: <msg.Bcc>
-Subject: <msg.Subject>
-
-Content:
-<msg.Content>
-```
+Uses a local LLM to analyze the message.
 
 Configuration options:
 
-| Field     | Type    | Required | Description                                  | Example                  |
-|-----------|---------|----------|----------------------------------------------|--------------------------|
-| `url`     | string  | yes      | Ollama server URL                            | `http://127.0.0.1:11434` |
-| `model`   | string  | yes      | Ollama model name used for classification    | `gpt-oss:20b`            |
-| `maxsize` | integer | yes      | Maximum email size sent to the model (bytes) | `100000`                 |
+| Field     | Type    | Required | Description                                      | Example                  |
+|-----------|---------|----------|--------------------------------------------------|--------------------------|
+| `url`     | string  | yes      | Ollama server URL                                | `http://127.0.0.1:11434` |
+| `model`   | string  | yes      | Ollama model name used for classification        | `gpt-oss:20b`            |
+| `maxsize` | integer | yes      | Maximum email size sent to the model (bytes)     | `100000`                 |
+| `prompt`  | string  | no       | The prompt which is sent to the model (optional) | _see above_              |
 
 Example:
 

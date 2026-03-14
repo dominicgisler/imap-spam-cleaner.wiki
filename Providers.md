@@ -40,6 +40,19 @@ providers:
       apikey: some-api-key
       model: gpt-5-mini
       maxsize: 100000
+      prompt: |
+        Analyze the following email for its spam potential.
+        Return a spam score between 0 and 100. Only answer with the number itself.
+
+        From: {{.From}}
+        To: {{.To}}
+        Delivered-To: {{.DeliveredTo}}
+        Cc: {{.Cc}}
+        Bcc: {{.Bcc}}
+        Subject: {{.Subject}}
+
+        Content:
+        {{.Content}}
 ```
 
 # Ollama
@@ -65,6 +78,19 @@ providers:
       url: http://127.0.0.1:11434
       model: gpt-oss:20b
       maxsize: 100000
+      prompt: |
+        Analyze the following email for its spam potential.
+        Return a spam score between 0 and 100. Only answer with the number itself.
+
+        From: {{.From}}
+        To: {{.To}}
+        Delivered-To: {{.DeliveredTo}}
+        Cc: {{.Cc}}
+        Bcc: {{.Bcc}}
+        Subject: {{.Subject}}
+
+        Content:
+        {{.Content}}
 ```
 
 # SpamAssassin
